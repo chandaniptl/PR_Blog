@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <title>Sign Up</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    crossorigin="anonymous" />
+  <style>
+    body {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      width: 400px;
+      border-radius: 12px;
+      padding: 2rem;
+      background: #1e293b;
+      /* Dark card background */
+      box-shadow: 8px 8px 20px rgba(0, 0, 0, 0.5),
+        -5px -5px 15px rgba(255, 255, 255, 0.05);
+      color: #f0f6fc;
+      text-align: center;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+
+    .card h3 {
+      font-weight: 600;
+      color: #f0f6fc;
+    }
+
+    .form-floating-group {
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-floating-group input {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid #30363d;
+      padding: 12px 10px;
+      font-size: 14px;
+      background: transparent;
+      color: #f0f6fc;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-floating-group input::placeholder {
+      color: transparent;
+    }
+
+    .form-floating-group input:focus {
+      border-color: #58a6ff;
+      outline: none;
+    }
+
+    .form-floating-group label {
+      position: absolute;
+      top: 50%;
+      left: 10px;
+      transform: translateY(-50%);
+      color: #8b949e;
+      font-size: 13px;
+      pointer-events: none;
+      transition: 0.2s ease all;
+    }
+
+    .form-floating-group input:focus+label,
+    .form-floating-group input:not(:placeholder-shown)+label {
+      top: -8px;
+      font-size: 12px;
+      color: #58a6ff;
+    }
+
+    .btn-primary {
+      border-radius: 6px;
+      padding: 10px 20px;
+      font-weight: 600;
+      font-size: 15px;
+      background: #0b5ed7;
+      color: whitesmoke;
+      border: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      background: #0b5ed7;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(13, 110, 253, 0.4);
+    }
+
+    a {
+      color: #58a6ff;
+      font-weight: 500;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Floating for normal inputs */
+    .form-floating-group input:focus+label,
+    .form-floating-group input:not(:placeholder-shown)+label {
+      top: -8px;
+      font-size: 12px;
+      color: #58a6ff;
+    }
+
+    /* Special fix for date */
+    .form-floating-group input[type="date"]:placeholder-shown+label {
+      top: 50%;
+      font-size: 13px;
+      color: #8b949e;
+      transform: translateY(-50%);
+    }
+
+    .form-floating-group {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .form-floating-group input {
+      width: 100%;
+      padding: 10px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #444;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .form-floating-group label {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #8b949e;
+      font-size: 14px;
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+
+    /* Normal inputs */
+    .form-floating-group input:focus+label,
+    .form-floating-group input:not(:placeholder-shown)+label {
+      top: -8px;
+      font-size: 12px;
+      color: #58a6ff;
+    }
+
+    /* Special fix for date input */
+    .form-floating-group input[type="date"]:invalid+label {
+      top: 50%;
+      font-size: 14px;
+      color: #8b949e;
+      transform: translateY(-50%);
+    }
+
+    .form-floating-group input[type="date"]:valid+label {
+      top: -8px;
+      font-size: 12px;
+      color: #58a6ff;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="d-flex align-items-center justify-content-center" style="min-height: 100vh;">
+    <div class="card">
+      <h3 class="text-center mb-4 fw-bold text-primary">Create Account</h3>
+
+      <form id="signupForm" action="/user/signup" method="POST">
+        <div class="row">
+          <div class="col-md-6">
+            <div class="form-floating-group">
+              <input type="text" name="fullName" placeholder="Full Name" required>
+              <label>Full Name</label>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-floating-group">
+              <input type="email" name="email" placeholder="Email" required>
+              <label>Email</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+
+          <div class="col-12">
+            <div class="form-floating-group">
+              <input type="text" name="phone" placeholder="Phone Number">
+              <label>Phone Number</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="form-floating-group">
+              <input type="password" id="password" name="password" placeholder="Password" required>
+              <label>Password</label>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-floating-group">
+              <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm Password"
+                required>
+              <label>Confirm Password</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-3">
+          <button type="submit" class="btn btn-primary fw-semibold">Sign Up</button>
+        </div>
+      </form>
+
+      <p class="text-center mt-3 mb-0">
+        Already have an account?
+        <a href="/user/signin" class="text-decoration-none">Login</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("signupForm").addEventListener("submit", function (e) {
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+
+      if (password !== confirmPassword) {
+        e.preventDefault();
+        alert("Passwords do not match!");
+      }
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+    crossorigin="anonymous"></script>
+</body>
+
+</html>

@@ -80,27 +80,12 @@ Blog-Project/
 
 ## ⚙️ Installation & Setup
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/your-username/Blog-Project.git
-   cd Blog-Project
-   ```
-
-2. **Install dependencies**
+1. **Install dependencies**
    ```bash
    npm install
    ```
 
-3. **Configure Environment Variables**  
-   Create a `.env` file in the root (based on `.env.example`):
-   ```env
-   PORT=8080
-   MONGO_URI=your_mongodb_connection_string
-   JWT_SECRET=your_secret_key
-   SESSION_SECRET=your_session_secret
-   ```
-
-4. **Run the application**
+2. **Run the application**
    ```bash
    npm start
    ```
@@ -109,8 +94,8 @@ Blog-Project/
    npm run dev
    ```
 
-5. **Open in Browser**  
-   👉 [http://localhost:8080](http://localhost:8080)
+3. **Open in Browser**  
+   👉 http://localhost:3003
 
 ---
 
